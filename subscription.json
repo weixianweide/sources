@@ -314,6 +314,20 @@
                   }
                 },
                 "value": "data.task_id"
+              },
+              "downloadFromShare": {
+                "request": {
+                  "method": "POST",
+                  "url": "https://{host}/1/clouddrive/file/download",
+                  "body": {
+                    "fids": "{fileIds}",
+                    "fids_token": "{fileTokens}",
+                    "pwd_id": "{shareId}",
+                    "stoken": "{shareToken}"
+                  }
+                },
+                "items": "data",
+                "url": "download_url"
               }
             },
             "login": {
@@ -517,17 +531,11 @@
         "arguments": {
           "name": "玩偶",
           "drive": "quark",
-          "description": "玩偶 (苹果 CMS 接口) 里的夸克分享链接, 播放时转存到自己的夸克网盘",
+          "description": "玩偶 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
           "iconUrl": "https://pan.quark.cn/favicon.ico",
           "config": {
-            "searchUrl": "https://woog.nxog.eu.org/api.php/provide/vod?ac=detail&wd={keyword}",
-            "itemsPath": "list",
-            "titlePath": "vod_name",
-            "linkPaths": [
-              "vod_down_url",
-              "vod_play_url",
-              "vod_content"
-            ]
+            "searchUrl": "https://woog.nxog.eu.org/index.php/vod/search/wd/{keyword}.html",
+            "detailLinkSelector": ".module-search-item .video-info-header h3 a"
           }
         }
       },
@@ -555,13 +563,41 @@
         "factoryId": "cloud-drive-share-search",
         "version": 1,
         "arguments": {
-          "name": "花卷",
+          "name": "蜡笔",
           "drive": "quark",
-          "description": "花卷 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
+          "description": "蜡笔 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
           "iconUrl": "https://pan.quark.cn/favicon.ico",
           "config": {
-            "searchUrl": "https://www.hjzhencai.top/index.php/vod/search/wd/{keyword}.html",
-            "detailLinkSelector": ".module-card-item-title a"
+            "searchUrl": "https://www.mmpanpan.site/index.php/vod/search/wd/{keyword}.html",
+            "detailLinkSelector": ".module-search-item .video-info-header h3 a"
+          }
+        }
+      },
+      {
+        "factoryId": "cloud-drive-share-search",
+        "version": 1,
+        "arguments": {
+          "name": "闪电",
+          "drive": "quark",
+          "description": "闪电 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
+          "iconUrl": "https://pan.quark.cn/favicon.ico",
+          "config": {
+            "searchUrl": "http://shandian.blog/index.php/vod/search/wd/{keyword}.html",
+            "detailLinkSelector": ".module-search-item .video-info-header h3 a"
+          }
+        }
+      },
+      {
+        "factoryId": "cloud-drive-share-search",
+        "version": 1,
+        "arguments": {
+          "name": "二小",
+          "drive": "quark",
+          "description": "二小 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
+          "iconUrl": "https://pan.quark.cn/favicon.ico",
+          "config": {
+            "searchUrl": "https://www.2xiaopan.one/index.php/vod/search/wd/{keyword}.html",
+            "detailLinkSelector": ".module-search-item .video-info-header h3 a"
           }
         }
       },
@@ -575,26 +611,6 @@
           "iconUrl": "https://pan.quark.cn/favicon.ico",
           "config": {
             "searchUrl": "https://pan.slarker.me/api/search?kw={keyword}&res=merge&cloud_types=quark",
-            "itemsPath": "data.merged_by_type.quark",
-            "titlePath": "note",
-            "linkPaths": [
-              "url"
-            ],
-            "maxKeywords": 2,
-            "maxShares": 8
-          }
-        }
-      },
-      {
-        "factoryId": "cloud-drive-share-search",
-        "version": 1,
-        "arguments": {
-          "name": "PanHunt",
-          "drive": "quark",
-          "description": "PanHunt 盘搜里的夸克分享链接, 播放时转存到自己的夸克网盘",
-          "iconUrl": "https://pan.quark.cn/favicon.ico",
-          "config": {
-            "searchUrl": "https://s.panhunt.com/api/search?kw={keyword}&res=merge&cloud_types=quark",
             "itemsPath": "data.merged_by_type.quark",
             "titlePath": "note",
             "linkPaths": [
