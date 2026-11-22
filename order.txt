@@ -3,9 +3,10 @@ quark-drive.json
 quark-anime-collection.json
 wanou.json
 feikuai.json
-huajuan.json
+labi.json
+shandian.json
+erxiao.json
 pansou.json
-panhunt.json
 tucao.json
 xifan.json
 haixing.json
