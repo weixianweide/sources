@@ -311,6 +311,20 @@
             }
           },
           "value": "data.task_id"
+        },
+        "downloadFromShare": {
+          "request": {
+            "method": "POST",
+            "url": "https://{host}/1/clouddrive/file/download",
+            "body": {
+              "fids": "{fileIds}",
+              "fids_token": "{fileTokens}",
+              "pwd_id": "{shareId}",
+              "stoken": "{shareToken}"
+            }
+          },
+          "items": "data",
+          "url": "download_url"
         }
       },
       "login": {
