@@ -7,7 +7,7 @@
     "description": "闪电 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
     "iconUrl": "https://pan.quark.cn/favicon.ico",
     "config": {
-      "searchUrl": "http://shandian.blog/index.php/vod/search/wd/{keyword}.html",
+      "searchUrl": "http://sd.sduc.site/index.php/vod/search/wd/{keyword}.html",
       "detailLinkSelector": ".module-search-item .video-info-header h3 a"
     }
   }
