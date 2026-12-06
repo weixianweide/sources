@@ -19,7 +19,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     env:
-      SYNC_REPORT: ${{ runner.temp }}/sync-domains.txt
+      SYNC_REPORT: /tmp/sync-domains.txt
     steps:
       - uses: actions/checkout@v4
         with:
