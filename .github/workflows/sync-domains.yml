@@ -1,0 +1,44 @@
+name: 跟随网盘分享站域名
+
+# 每 6 小时按 pan-site-monitor 与 alist-tvbox 的站点表检查网盘分享站 (玩偶、闪电、二小、蜡笔) 的域名,
+# 换了就改 sources/ 并重新生成 subscription.json (用 github.token 推的提交不会再触发 build.yml, 所以这里自己生成)
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: build-subscription
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SYNC_REPORT: ${{ runner.temp }}/sync-domains.txt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/sync_domains.py
+      - run: python3 scripts/build.py
+      - name: 提交
+        run: |
+          if git diff --quiet -- sources subscription.json; then
+            echo "域名没有变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources subscription.json
+          git commit -m "网盘分享站: 跟随域名监控换域名" -m "$(cat "$SYNC_REPORT")"
+          git push
+      # 仓库 60 天没有动静时 GitHub 会停掉定时任务; 每次跑完重新启用一次, 计时从头算
+      - name: 保持定时任务
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-domains.yml/enable"

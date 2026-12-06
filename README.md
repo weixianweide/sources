@@ -23,6 +23,7 @@ https://raw.githubusercontent.com/weixianweide/sources/main/subscription.json
 - `order.txt`：排在订阅最前面的源；没写在里面的按文件名排在后面
 - `scripts/build.py`：检查 `sources/` 并生成 `subscription.json`（本地运行：`python3 scripts/build.py`）
 - `scripts/accept_issue.py`：issue 加上「采纳」标签时，把里面的 JSON 写进 `sources/`
+- `scripts/sync_domains.py`：每 6 小时按 [pan-site-monitor](https://pan-site-monitor.douer.me) 与 [alist-tvbox](https://github.com/power721/alist-tvbox) 的站点表检查网盘分享站（玩偶、闪电、二小、蜡笔）的域名，换了就自动更新
 - `subscription.json`：合并到 main 后自动生成，不要直接改
 
 ## 许可
