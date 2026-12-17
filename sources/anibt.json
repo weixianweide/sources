@@ -1,0 +1,18 @@
+{
+  "factoryId": "rss",
+  "version": 1,
+  "arguments": {
+    "name": "AniBT",
+    "description": "字幕组 BT 发布站，收录当季新番较全（含 Nix-Raws、ToonsHub 等），老番较少：https://anibt.net/",
+    "iconUrl": "https://anibt.net/favicon.ico",
+    "searchConfig": {
+      "searchUrl": "https://anibt.net/rss/magnets.xml?q={keyword}",
+      "filterByEpisodeSort": true,
+      "searchKeywordTransforms": [
+        {"op": "regexReplace", "value": "(?<![A-Za-z0-9])-|-(?![A-Za-z0-9])", "replacement": " "},
+        {"op": "regexReplace", "value": "\\s+", "replacement": " "},
+        {"op": "trim"}
+      ]
+    }
+  }
+}
