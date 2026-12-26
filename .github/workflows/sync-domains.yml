@@ -1,6 +1,6 @@
 name: 跟随网盘分享站域名
 
-# 每 6 小时按 pan-site-monitor 与 alist-tvbox 的站点表检查网盘分享站 (玩偶、闪电、二小、蜡笔) 的域名,
+# 每 6 小时按 pan-site-monitor 与 alist-tvbox 的站点表检查网盘分享站 (玩偶、二小、蜡笔) 的域名,
 # 换了就改 sources/ 并重新生成 subscription.json (用 github.token 推的提交不会再触发 build.yml, 所以这里自己生成)
 on:
   schedule:

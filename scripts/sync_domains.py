@@ -33,7 +33,6 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 # sources/ 下的文件 -> 站点表里的站点 id
 FILES = {
     'wanou.json': 'ouge',
-    'shandian.json': 'shandian',
     'erxiao.json': 'erxiao',
     'labi.json': 'labi',
 }

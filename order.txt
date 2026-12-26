@@ -4,7 +4,6 @@ quark-anime-collection.json
 wanou.json
 feikuai.json
 labi.json
-shandian.json
 erxiao.json
 pansou.json
 tucao.json
