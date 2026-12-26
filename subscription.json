@@ -534,7 +534,7 @@
           "description": "玩偶 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
           "iconUrl": "https://pan.quark.cn/favicon.ico",
           "config": {
-            "searchUrl": "https://woog.nxog.eu.org/index.php/vod/search/wd/{keyword}.html",
+            "searchUrl": "https://ogkk.nxog.eu.org/index.php/vod/search/wd/{keyword}.html",
             "detailLinkSelector": ".module-search-item .video-info-header h3 a"
           }
         }
@@ -569,20 +569,6 @@
           "iconUrl": "https://pan.quark.cn/favicon.ico",
           "config": {
             "searchUrl": "http://tvpanpan.site/index.php/vod/search/wd/{keyword}.html",
-            "detailLinkSelector": ".module-search-item .video-info-header h3 a"
-          }
-        }
-      },
-      {
-        "factoryId": "cloud-drive-share-search",
-        "version": 1,
-        "arguments": {
-          "name": "闪电",
-          "drive": "quark",
-          "description": "闪电 (网页) 详情页里的夸克分享链接, 播放时转存到自己的夸克网盘",
-          "iconUrl": "https://pan.quark.cn/favicon.ico",
-          "config": {
-            "searchUrl": "http://sd.sduc.site/index.php/vod/search/wd/{keyword}.html",
             "detailLinkSelector": ".module-search-item .video-info-header h3 a"
           }
         }
